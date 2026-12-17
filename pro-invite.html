@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="한 명이 내면 둘이 써요 — Daydeck Pro를 같이 쓰는 초대예요.">
+<meta property="og:title" content="Daydeck Pro 1+1 초대">
+<meta property="og:description" content="한 명이 내면 둘이 써요 — Daydeck Pro를 같이 쓰는 초대예요.">
+<meta name="robots" content="noindex">
+<title>Daydeck Pro 1+1 초대</title>
+<style>
+  :root {
+    --bg: #F2F3F8;
+    --surface: #FFFFFF;
+    --border: rgba(24,24,42,0.08);
+    --text: #18182A;
+    --text2: #55556E;
+    --text3: #8B8BA6;
+    --purple: #6B63F6;
+    --purpleBg: rgba(107,99,246,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121220;
+      --surface: #1B1B2E;
+      --border: rgba(255,255,255,0.09);
+      --text: #F0F0F8;
+      --text2: #B4B4CC;
+      --text3: #7C7C98;
+      --purple: #9C95FF;
+      --purpleBg: rgba(156,149,255,0.12);
+    }
+  }
+  * { box-sizing: border-box; }
+  /* ⚠️ 이 줄을 지우지 말 것 — 그룹 초대 페이지(invite.html)와 같은 까닭.
+     브라우저 기본 [hidden]{display:none} 은 아래 .btn{display:block} 에 진다. */
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .mark {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--purple); margin-bottom: 20px;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .sub { color: var(--text3); margin: 0 0 24px; font-size: 0.95rem; }
+
+  .code-card {
+    background: var(--purpleBg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+    text-align: center;
+  }
+  .code-label { font-size: 0.75rem; color: var(--text3); font-weight: 600; }
+  .code {
+    font-size: 2rem; font-weight: 800; letter-spacing: 0.12em;
+    margin-top: 4px; word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .btn {
+    display: block; width: 100%; padding: 15px 20px; margin-bottom: 10px;
+    border: 0; border-radius: 14px; text-align: center;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-primary { background: var(--purple); color: #fff; }
+  .btn-sub {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); font-weight: 600; font-size: 0.95rem;
+  }
+
+  .steps {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 20px; margin-top: 18px;
+    color: var(--text2); font-size: 0.9rem;
+  }
+  .steps b { color: var(--text); }
+  .steps ol { margin: 8px 0 0; padding-left: 20px; }
+  .steps li { margin-bottom: 4px; }
+
+  .hint { color: var(--text3); font-size: 0.82rem; margin: 14px 2px 0; }
+  footer { margin-top: 28px; color: var(--text3); font-size: 0.85rem; }
+  footer a { color: var(--purple); }
+  .copy { margin-top: 10px; padding: 8px 14px; border: 1px solid currentColor; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; opacity: .75; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark"></div>
+  <h1>Pro 1+1 초대</h1>
+  <p class="sub" id="sub">한 명이 내면 둘이 써요. 수락하면 Daydeck Pro를 같이 써요.</p>
+
+  <div class="code-card" id="codeCard" hidden>
+    <div class="code-label">초대 코드</div>
+    <div class="code" id="code"></div>
+    <!-- 코드를 손으로 옮겨 적지 않게 — 앱의 「초대 코드 넣기」 칸에 붙여 넣는다. -->
+    <button type="button" class="copy" id="copy">코드 복사</button>
+  </div>
+
+  <a class="btn btn-primary" id="openApp" href="#" hidden>Daydeck 앱에서 열기</a>
+  <a class="btn btn-sub" id="store" href="#" hidden>앱 설치하기</a>
+
+  <!-- 앱이 아직 없는 사람(휴대폰). 아이폰은 설치한 앱에 초대를 넘겨줄 길이 없다 — 다시 누르거나 코드를 넣게 한다. -->
+  <div class="steps" id="noApp" hidden>
+    <b>앱이 아직 없다면</b>
+    <ol>
+      <li>앱을 설치하고 로그인합니다</li>
+      <li>이 링크를 다시 누르거나, 아래처럼 코드를 넣습니다</li>
+    </ol>
+  </div>
+
+  <div class="steps" id="steps" hidden>
+    <b>앱에서 직접 넣으려면</b>
+    <ol>
+      <li>Daydeck 앱을 엽니다</li>
+      <li><b>설정</b> → <b>Pro 1+1</b> → <b>초대 코드 넣기</b></li>
+      <li>위 코드를 넣고 <b>수락</b>합니다</li>
+    </ol>
+  </div>
+
+  <p class="hint" id="hint"></p>
+
+  <footer>
+    <a href="./">Daydeck 약관 및 정책</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // 코드는 URL에서 그대로 오는 값이라 화면에 넣기 전에 형식을 검사한다 — 앱(partner_pro.dart)과 같은 글자 · 길이만.
+  // textContent 로만 넣어서 스크립트가 섞여 들어올 여지를 없앤다.
+  var CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var raw = (new URLSearchParams(location.search).get('code') || '').replace(/[\s-]/g, '').toUpperCase();
+  var code = raw.length === 8 && raw.split('').every(function (ch) { return CHARS.indexOf(ch) >= 0; }) ? raw : '';
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+              (/Mac/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS 는 Mac 으로 보고함
+  var isAndroid = /Android/.test(ua);
+  var isPhone = isIOS || isAndroid;
+  var storeUrl = isAndroid
+    ? 'https://play.google.com/store/apps/details?id=com.daydeck.daydeck'
+    : 'https://apps.apple.com/app/id6809481724';
+
+  var hint = document.getElementById('hint');
+  var storeBtn = document.getElementById('store');
+
+  if (!code) {
+    document.getElementById('sub').textContent = '이 링크에서는 초대를 확인할 수 없어요.';
+    hint.textContent = '초대 코드가 없거나 잘린 링크예요. 초대한 분께 링크를 다시 받아 주세요.';
+    return;
+  }
+
+  var shown = code.slice(0, 4) + '-' + code.slice(4); // 앱 화면과 같은 모양(ABCD-2345)
+  document.getElementById('code').textContent = shown;
+  document.getElementById('codeCard').hidden = false;
+  document.getElementById('steps').hidden = false;
+
+  var copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', function () {
+    var done = function () { copyBtn.textContent = '복사했어요'; setTimeout(function () { copyBtn.textContent = '코드 복사'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shown).then(done, function () { copyBtn.textContent = '길게 눌러 복사해 주세요'; });
+    } else {
+      copyBtn.textContent = '길게 눌러 복사해 주세요';
+    }
+  });
+
+  // PC — 앱이 없으니 「앱에서 열기」 · 스토어 단추를 안 보인다(커스텀 스킴은 브라우저 오류 창을 띄운다).
+  // 1+1은 휴대폰 앱에서 받는다(웹 수락 길은 없다).
+  if (!isPhone) {
+    hint.textContent = '휴대폰에서 이 링크를 열면 Daydeck 앱에서 바로 받을 수 있어요.';
+    return;
+  }
+
+  // 안드로이드 — 플레이 스토어 주소에 코드를 실어 보낸다(설치 리퍼러). 앱이 설치 뒤 처음 켜질 때 읽어
+  // 로그인하면 1+1 화면을 코드가 들어간 채로 연다(앱 lib/features/team/install_referrer_invite.dart).
+  if (isAndroid) storeUrl += '&referrer=' + encodeURIComponent('partner=' + code);
+  storeBtn.href = storeUrl;
+  storeBtn.hidden = false;
+  document.getElementById('noApp').hidden = false;
+
+  var scheme = 'daydeck://partner/' + encodeURIComponent(code);
+  var openBtn = document.getElementById('openApp');
+  openBtn.hidden = false;
+  openBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    // ⚠️ 스토어 자동 이동은 안드로이드에서만 — 그룹 초대 페이지(invite.html)와 같은 까닭.
+    // iOS 는 "Daydeck에서 열겠습니까?" 확인 창을 먼저 띄우므로 타이머를 돌리면 읽는 동안 앱스토어로 끌려갈 수 있다.
+    // 안드로이드는 앱이 없으면(또는 이 링크를 모르는 옛 판이면) 조용히 실패한다 → 스토어(옛 판이면 「업데이트」)로.
+    if (isAndroid) {
+      var start = Date.now();
+      var timer = setTimeout(function () {
+        if (document.visibilityState === 'visible' && Date.now() - start < 2500) {
+          location.href = storeUrl;
+        }
+      }, 1200);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') clearTimeout(timer);
+      }, { once: true });
+    }
+    location.href = scheme;
+  });
+
+  hint.textContent = '앱이 열리지 않으면 앱을 최신 버전으로 업데이트하거나, 위 코드를 앱에서 직접 넣어 주세요.';
+})();
+</script>
+</body>
+</html>
